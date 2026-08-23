@@ -33,6 +33,6 @@ public class UserController {
         }
         UserDetails user = User.withUsername(username).password(passwordEncoder.encode(password)).roles(role).build();
         userDetailsManager.createUser(user);
-        return "User created ";
+        return "User created !";
     }
 }
