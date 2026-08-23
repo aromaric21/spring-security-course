@@ -45,6 +45,8 @@ public class SecurityConfig {
     SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests((requests) -> requests
                 .requestMatchers("/h2-console/**").permitAll()
+                .requestMatchers("/api/public/**").permitAll()
+                .requestMatchers("/api/users").permitAll()
                 .requestMatchers("/signin").permitAll()
                 .anyRequest().authenticated());
         http.sessionManagement(session ->

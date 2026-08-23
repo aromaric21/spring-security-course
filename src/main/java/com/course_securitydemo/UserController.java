@@ -5,10 +5,7 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.sql.DataSource;
 
@@ -21,18 +18,21 @@ public class UserController {
     @Autowired
     DataSource datasource;
 
-    @PostMapping("users")
-    public String createUser(@RequestBody String username,
-                             @RequestBody String password,
-                             @RequestBody String role) {
+    @PostMapping("public/users")
+    public String createUser(@RequestParam String username,
+                             @RequestParam String password,
+                             @RequestParam String role) {
 
         JdbcUserDetailsManager userDetailsManager = new JdbcUserDetailsManager(datasource);
 
         if (userDetailsManager.userExists(username)) {
-            return "user already exists";
+            return "User already exists";
         }
-        UserDetails user = User.withUsername(username).password(passwordEncoder.encode(password)).roles(role).build();
+        UserDetails user = User.withUsername(username)
+                .password(passwordEncoder.encode(password))
+                .roles(role)
+                .build();
         userDetailsManager.createUser(user);
-        return "User created !";
+        return "User created successfully !";
     }
 }
