@@ -1,6 +1,5 @@
 package com.oauth.sample;
 
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -24,9 +23,8 @@ public class SecurityConfig {
                 //.formLogin(Customizer.withDefaults());
                 //.formLogin(form -> form.defaultSuccessUrl("/hello", true));
                 .oauth2Login(oauth2 -> oauth2
-                                .defaultSuccessUrl("/hello", true));
+                                .defaultSuccessUrl("http://localhost:3000/dashboard", true));
         return http.build();
     }
-
 
 }
